@@ -1,0 +1,101 @@
+/* PDV/TopNotification.css */
+
+/* --- 1. ANIMAÇÃO DE ENTRADA (Slide para baixo + Aparecer) --- */
+@keyframes slideIn {
+    0% {
+        top: -100px;
+        opacity: 0;
+        transform: translateX(-50%) scale(0.9);
+    }
+    100% {
+        top: 25px;
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+/* --- 2. ANIMAÇÃO DE SAÍDA (Fade Out + Leve subida) --- */
+@keyframes fadeOut {
+    0% {
+        top: 25px;
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+    100% {
+        top: 25px; /* Mantém a posição ou sobe um pouco se preferir */
+        opacity: 0;
+        transform: translateX(-50%) scale(0.95);
+    }
+}
+
+.top-notification-bar {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    /* Estado inicial padrão (invisível) */
+    top: -100px; 
+    opacity: 0;
+    
+    /* Layout */
+    width: 900px;
+    max-width: 95vw;
+    height: 40px; 
+    box-sizing: border-box; 
+    padding: 0 20px;
+    
+    background-color: #ffffff;
+    color: #333333;
+    
+    border: 1px solid #e0e0e0;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    
+    font-weight: 600;
+    font-size: 20px;
+    z-index: 9999;
+}
+
+.notification-text {
+    flex: 1;
+    text-align: center;
+    line-height: 1; 
+}
+
+/* Botão OK */
+.notification-close-btn {
+    background-color: #ff4d4f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 5px;
+    outline: none;
+    white-space: nowrap; 
+    flex-shrink: 0;
+}
+
+.notification-close-btn:hover {
+    background-color: #ff7875;
+}
+
+/* --- CLASSES ATIVADORAS --- */
+
+/* Quando estiver visível */
+.top-notification-bar.show {
+    /* forwards mantém o estado final do keyframe (opacidade 1 e top 25px) */
+    animation: slideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Quando estiver saindo */
+.top-notification-bar.exit {
+    /* forwards garante que termine invisível */
+    animation: fadeOut 0.5s ease forwards;
+}

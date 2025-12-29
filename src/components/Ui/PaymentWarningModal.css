@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Usando cores de alerta mas mantendo a identidade visual */
+    --warning-color: #f59e0b; /* Laranja para aviso */
+    --danger-color: #d1494b;  /* Vermelho do seu sistema para atraso */
+    --text-dark: #1e293b;
+    --text-medium: #64748b;
+    --bg-white: #ffffff;
+    --bg-page: #f8fafc;
+    --border-color: #e2e8f0;
+    --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* OVERLAY (Igual ao seu) */
+.payment-modal-overlay {
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100vw; 
+    height: 100vh;
+    background-color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;   /* CENTRALIZA NO MEIO */
+    z-index: 9999;
+    animation: fadeIn 0.2s ease-out;
+}
+
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* CONTAINER (Mesmo tamanho e estilo) */
+.payment-modal-container {
+    background: var(--bg-white);
+    width: 900px;         /* Tamanho solicitado */
+    max-width: 95%;
+    /* Altura automática baseada no conteúdo, fica mais elegante para avisos */
+    min-height: 400px;    
+    border-radius: 12px;
+    box-shadow: var(--shadow-modal);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    border: 1px solid var(--border-color);
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* HEADER */
+.payment-modal-header {
+    background-color: var(--bg-white);
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.payment-modal-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* CONTEÚDO CENTRAL */
+.payment-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    text-align: center;
+}
+
+.warning-icon-large {
+    font-size: 80px;
+    margin-bottom: 24px;
+    opacity: 0.9;
+}
+
+.warning-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+}
+
+.warning-message {
+    font-size: 1.1rem;
+    color: var(--text-medium);
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+.payment-details-box {
+    margin-top: 30px;
+    background: var(--bg-page);
+    padding: 20px 40px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.payment-details-box p {
+    margin: 5px 0;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+/* BOTÃO DE AÇÃO */
+.btn-understand {
+    margin-top: 30px;
+    padding: 14px 40px;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    background-color: var(--text-dark); /* Botão escuro para contraste no branco */
+    color: white;
+}
+
+.btn-understand:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* RODAPÉ */
+.payment-modal-footer {
+    padding: 12px 24px;
+    background-color: #f8fafc;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-medium);
+    font-size: 12px;
+    font-weight: 500;
+}

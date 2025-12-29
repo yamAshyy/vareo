@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary-color: #d1494b;
+    --text-dark: #1e293b;
+    --text-medium: #64748b;
+    --text-light: #94a3b8;
+    --bg-white: #ffffff;
+    --bg-page: #f8fafc;
+    --border-color: #e2e8f0;
+    --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* OVERLAY (Igual ao Pesquisar Produtos) */
+.fechamento-overlay {
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100vw; 
+    height: 100vh;
+    background-color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;   /* CENTRALIZA NO MEIO */
+    z-index: 9999;
+    animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* CONTAINER (Mesma largura de 900px do Pesquisar) */
+.fechamento-container {
+    background: var(--bg-white);
+    width: 900px; /* Largura idêntica */
+    max-width: 95%;
+    /* Altura automática baseada no conteúdo, mas com mínimas margens */
+    border-radius: 12px;
+    box-shadow: var(--shadow-modal);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    border: 1px solid var(--border-color);
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* HEADER (Igualzinho) */
+.fechamento-header {
+    background-color: var(--bg-white);
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.fechamento-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fechamento-header h2 i {
+    color: var(--primary-color);
+}
+
+.subtitulo-operador {
+    font-size: 0.85rem;
+    color: var(--text-medium);
+    font-weight: 500;
+    margin-left: 10px;
+    padding-left: 10px;
+    border-left: 2px solid var(--border-color);
+}
+
+.btn-close {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-medium);
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-close:hover {
+    background-color: var(--bg-page);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* CONTEÚDO DIVIDIDO (Grid 2 Colunas) */
+.fechamento-body {
+    display: flex;
+    background-color: var(--bg-white);
+}
+
+/* Lado Esquerdo: Tabela de Resumo */
+.coluna-resumo {
+    width: 55%;
+    padding: 24px;
+    border-right: 1px solid var(--border-color);
+    background-color: #fcfcfc;
+}
+
+.titulo-secao {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-light);
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.tabela-clean {
+    width: 100%;
+    border-collapse: collapse;
+}
+.tabela-clean td {
+    padding: 10px 0;
+    font-size: 0.95rem;
+    color: var(--text-medium);
+    border-bottom: 1px dashed var(--border-color);
+}
+.tabela-clean td.valor {
+    text-align: right;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+.tabela-clean tr:last-child td { border-bottom: none; }
+
+/* Cores de status */
+.txt-verde { color: #2b3632 !important; }
+.txt-vermelho { color: #ef4444 !important; }
+.txt-azul { color: #3b82f6 !important; }
+
+/* Total Destaque */
+.box-total-esperado {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #fff1f2; /* Vermelho bem claro */
+    border-radius: 8px;
+    border: 1px solid #fecdd3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.box-total-esperado span { font-weight: 700; color: var(--primary-color); font-size: 0.9rem; }
+.box-total-esperado strong { font-weight: 800; color: var(--primary-color); font-size: 1.2rem; }
+
+
+/* Lado Direito: Input (Ação) */
+.coluna-acao {
+    width: 45%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.label-input-grande {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-medium);
+    margin-bottom: 20px;
+}
+
+/* Input Gigante (Igual QTD) */
+.wrapper-input-gigante {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.simbolo-moeda {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-light);
+}
+.input-gigante {
+    font-size: 2.5rem;
+    font-weight: 800;
+    width: 200px;
+    text-align: center;
+    border: none;
+    border-bottom: 3px solid var(--border-color);
+    color: var(--text-dark);
+    outline: none;
+    background: transparent;
+    transition: 0.2s;
+}
+.input-gigante:focus {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+/* Feedback de Diferença */
+.feedback-diferenca {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+.feedback-diferenca.ok { background-color: #dcfce7; color: #000000; }
+.feedback-diferenca.erro { background-color: #fee2e2; color: #991b1b; }
+
+
+/* Footer (Botões) */
+.fechamento-footer {
+    padding: 20px 24px;
+    background-color: var(--bg-page);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.btn-acao {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    display: flex; align-items: center; gap: 8px;
+}
+
+.btn-cancelar {
+    background: white;
+    border-color: var(--border-color);
+    color: var(--text-medium);
+}
+.btn-cancelar:hover { background: #f1f5f9; }
+
+.btn-confirmar {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(209, 73, 75, 0.2);
+}
+.btn-confirmar:hover { background: #b91c1c; }

@@ -1,0 +1,130 @@
+/* src/components/Ui/OfflineMode/OfflineIndicator.css */
+
+.offline-banner {
+    /* MUDANÇA: Usar fixed para garantir que fique sempre na base da janela */
+    position: fixed; 
+    bottom: 0;      /* Cola no fundo */
+    top: auto;      /* Remove o posicionamento do topo */
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    padding: 15px 20px; /* Um pouco mais de padding para ficar bonito no rodapé */
+    
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    /* MUDANÇA: Sombra invertida para cima */
+    box-shadow: 0 -4px 10px rgba(0,0,0,0.1); 
+    
+    /* MUDANÇA: Animação de entrada vindo de baixo */
+    animation: slideUp 0.3s ease-out;
+}
+
+/* Cores e Temas */
+.mode-offline {
+    background-color: #ef4444;
+    color: white;
+}
+
+.mode-sync {
+    background-color: #fffbeb; 
+    color: #92400e; 
+    /* MUDANÇA: Borda no topo faz mais sentido quando a barra está embaixo */
+    border-top: 3px solid #f59e0b; 
+}
+
+/* Conteúdo Interno */
+.offline-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%; /* Garante uso do espaço */
+}
+
+.offline-content i {
+    font-size: 1.5rem;
+}
+
+.offline-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.offline-text strong {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.offline-text span {
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+/* Layout da Sincronização */
+.sync-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    /* Removemos o max-width ou aumentamos para ficar melhor no rodapé se quiser */
+    max-width: 600px; 
+}
+
+.sync-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.sync-info {
+    display: flex;
+    flex-direction: row; /* Coloca o log ao lado do título para economizar altura */
+    align-items: baseline;
+    gap: 10px;
+}
+
+.sync-log {
+    font-size: 0.75rem;
+    color: #b45309;
+    font-family: monospace;
+}
+
+/* Barra de Progresso */
+.progress-track {
+    width: 100%;
+    height: 6px;
+    background-color: rgba(0,0,0,0.1);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #10b981;
+    transition: width 0.3s ease-out;
+}
+
+/* Badge de Pendências */
+.badge-pendente {
+    background: rgba(0,0,0,0.2);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    white-space: nowrap;
+    margin-left: 15px;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* NOVA ANIMAÇÃO: Slide Up (Vem de baixo para cima) */
+@keyframes slideUp {
+    from { 
+        transform: translateY(100%); 
+        opacity: 0; 
+    }
+    to { 
+        transform: translateY(0); 
+        opacity: 1; 
+    }
+}

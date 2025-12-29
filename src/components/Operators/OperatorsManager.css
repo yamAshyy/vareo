@@ -1,0 +1,229 @@
+/* src/components/Operators/OperatorsManager.css */
+
+/* Fundo Vidro (Glassmorphism) conforme pedido */
+.manager-fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    
+    /* --- MUDANÇA AQUI --- */
+    background-color: rgba(255, 255, 255); 
+    backdrop-filter: blur(0px);
+    /* -------------------- */
+
+    z-index: 9999;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    animation: fadeInSimple 0.4s ease-out;
+}
+
+.manager-container {
+    max-width: 1000px; /* Um pouco mais estreito para focar no centro */
+    width: 90%;
+    margin: 40px auto;
+}
+
+/* Header */
+.manager-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.1); /* Borda mais suave */
+}
+.manager-header h1 { font-size: 28px; color: #1a1a1a; margin: 0; font-weight: 800; }
+.manager-header p { color: #666; margin-top: 5px; font-size: 14px; }
+.esc-hint { font-size: 12px; color: #888; margin-top: 5px; display: block; }
+
+/* Botão Principal */
+.btn-main-action {
+    background: #bd5b5b;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 4px 15px rgba(189, 91, 91, 0.3);
+    transition: all 0.2s;
+}
+.btn-main-action:hover {
+    background: #a04040;
+    transform: translateY(-2px);
+}
+
+/* --- LISTA DE OPERADORES (Cards Largos) --- */
+.operators-grid {
+    display: flex;       /* Mudado de Grid para Flex Column */
+    flex-direction: column;
+    gap: 15px;
+    animation: fadeInSimple 0.6s ease-out; 
+    padding-bottom: 50px;
+}
+
+.op-card {
+    background: white; 
+    padding: 20px 30px; 
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03); 
+    border: 1px solid rgba(255,255,255,0.5); /* Borda sutil */
+    
+    display: flex; 
+    align-items: center; 
+    gap: 25px; 
+    
+    width: 100%; /* Ocupa a largura toda */
+    transition: all 0.2s;
+    cursor: context-menu; /* Mostra que tem menu ao clicar com botão direito */
+}
+
+/* Efeito ao passar o mouse */
+.op-card:hover { 
+    transform: scale(1.01); 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.op-avatar {
+    width: 50px; height: 50px; background: #bd5b5b; color: white;
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: bold; flex-shrink: 0;
+}
+
+.op-info {
+    flex: 1; /* Ocupa o espaço restante */
+    display: flex;
+    justify-content: space-between; /* Nome na esquerda, senha na direita */
+    align-items: center;
+}
+
+.op-info h3 { margin: 0; color: #333; font-size: 16px; }
+.op-info span { background: #f0f0f0; padding: 6px 12px; border-radius: 20px; font-size: 13px; color: #666; font-family: monospace; }
+
+
+/* --- MENU DE CONTEXTO (Botão Direito) --- */
+.custom-context-menu {
+    position: fixed; /* Fixed para não bugar com o scroll */
+    z-index: 10000;
+    background-color: #ffffff;
+    min-width: 180px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    border-radius: 12px;
+    padding: 8px 0;
+    overflow: hidden;
+    animation: fadeInMenu 0.1s ease-out;
+    border: 1px solid #eee;
+}
+
+.menu-item {
+    padding: 12px 20px;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.2s;
+    font-weight: 500;
+}
+
+.menu-item:hover {
+    background-color: #f9f9f9;
+    color: #bd5b5b;
+}
+
+.menu-item.delete:hover {
+    background-color: #fff0f0;
+    color: #d32f2f;
+}
+
+.menu-divider {
+    height: 1px;
+    background-color: #eee;
+    margin: 5px 0;
+}
+
+/* --- MODAL DE CADASTRO (Mantido igual) --- */
+.add-modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4); backdrop-filter: blur(3px);
+    z-index: 10000; display: flex; align-items: center; justify-content: center;
+    animation: fadeInSimple 0.2s ease;
+}
+
+.add-modal-box {
+    background: white; width: 100%; max-width: 450px; padding: 35px;
+    border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    display: flex; flex-direction: column; gap: 20px;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.add-modal-header h2 { margin: 0; font-size: 22px; color: #333; }
+.add-modal-header p { margin: 5px 0 0 0; font-size: 13px; color: #888; }
+.modal-input-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: #444; }
+.modal-input {
+    width: 100%; padding: 12px 15px; border: 2px solid #eee; border-radius: 10px;
+    font-size: 15px; outline: none; transition: 0.2s; background: #fafafa;
+}
+.modal-input:focus { border-color: #bd5b5b; background: white; }
+.modal-actions { display: flex; gap: 10px; margin-top: 10px; }
+.btn-modal-save { flex: 2; background: #bd5b5b; color: white; border: none; padding: 14px; border-radius: 12px; font-weight: bold; cursor: pointer; }
+.btn-modal-cancel { flex: 1; background: #f0f0f0; color: #666; border: none; padding: 14px; border-radius: 12px; font-weight: bold; cursor: pointer; }
+
+@keyframes fadeInSimple { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes fadeInMenu { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+/* --- CLASSE COMPARTILHADA PARA AS NOVAS TELAS (EDITAR, PROPRIEDADES, DELETAR) --- */
+.glass-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    
+    /* O FUNDO QUE VOCÊ PEDIU */
+    background-color: rgba(255, 255, 255, 0.6); 
+    backdrop-filter: blur(4px);
+    
+    z-index: 10001; /* Fica acima do menu de contexto e do manager */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInSimple 0.2s ease;
+}
+
+.glass-box {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glass-header h2 { margin: 0; font-size: 22px; color: #333; }
+.glass-header p { margin: 5px 0 0 0; font-size: 13px; color: #888; }
+
+/* Botões específicos para essas telas */
+.btn-glass-save { flex: 1; background: #bd5b5b; color: white; border: none; padding: 12px; border-radius: 12px; font-weight: bold; cursor: pointer; }
+.btn-glass-save:hover { background: #a04040; }
+
+.btn-glass-cancel { flex: 1; background: #eee; color: #555; border: none; padding: 12px; border-radius: 12px; font-weight: bold; cursor: pointer; }
+.btn-glass-cancel:hover { background: #e0e0e0; }
+
+.btn-glass-delete { flex: 1; background: #d32f2f; color: white; border: none; padding: 12px; border-radius: 12px; font-weight: bold; cursor: pointer; }
+.btn-glass-delete:hover { background: #b71c1c; }
+
+/* Estilo para lista de propriedades */
+.prop-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+.prop-label { font-weight: bold; color: #666; font-size: 13px; }
+.prop-value { color: #333; font-family: monospace; font-size: 14px; }

@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary-color: #d1494b; /* Vermelho do sistema */
+    --text-dark: #1e293b;     /* Slate 800 */
+    --text-medium: #64748b;   /* Slate 500 */
+    --text-light: #94a3b8;    /* Slate 400 */
+    --bg-white: #ffffff;
+    --bg-page: #f8fafc;       /* Slate 50 */
+    --border-color: #e2e8f0;  /* Slate 200 */
+    --success-bg: #dcfce7;
+    --success-text: #166534;
+    --danger-bg: #fee2e2;
+    --danger-text: #991b1b;
+    --selection-bg: #fff1f2;  /* Vermelho bem claro para seleção */
+    --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* OVERLAY (Fundo escuro com Blur) */
+.modal-pesquisa-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: rgba(255, 255, 255, 0.6); /* Transparência branca */
+    backdrop-filter: blur(2px); /* Desfoque no fundo */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 60px;
+    z-index: 5000;
+    animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* CONTAINER DO MODAL */
+.modal-pesquisa-container {
+    background: var(--bg-white);
+    width: 900px;
+    max-width: 95%;
+    height: 80vh;
+    border-radius: 12px; /* Igual ao sales-list */
+    box-shadow: var(--shadow-modal);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    border: 1px solid var(--border-color);
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* --- HEADER (Estilo SalesScreen) --- */
+.modal-pesquisa-header {
+    background-color: var(--bg-white);
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-pesquisa-header h2 {
+    margin: 0;
+    font-size: 1.25rem; /* ~20px */
+    font-weight: 800;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-pesquisa-header h2 i {
+    color: var(--primary-color);
+}
+
+.fechar-btn-icon {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-medium);
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.fechar-btn-icon:hover {
+    background-color: var(--bg-page);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* --- BARRA DE BUSCA (Estilo filter-card) --- */
+.barra-busca-container {
+    padding: 20px 24px;
+    background-color: var(--bg-white);
+    display: flex;
+}
+
+.input-wrapper-moderno {
+    flex: 1;
+    background: var(--bg-white);
+    border-radius: 10px;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    transition: 0.2s;
+}
+
+/* Foco no input acende a borda vermelha suave */
+.input-wrapper-moderno:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(209, 73, 75, 0.1);
+}
+
+.input-pesquisa-moderno {
+    border: none;
+    flex: 1;
+    outline: none;
+    color: var(--text-dark);
+    font-size: 1rem;
+    font-weight: 500;
+    background: transparent;
+}
+.input-pesquisa-moderno::placeholder { color: var(--text-light); }
+
+
+/* --- TABELA (Estilo sales-list) --- */
+.lista-produtos-scroll-moderno {
+    flex: 1;
+    overflow-y: auto;
+    /* Scrollbar fina igual sales.css */
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+.lista-produtos-scroll-moderno::-webkit-scrollbar { width: 6px; }
+.lista-produtos-scroll-moderno::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 10px; }
+
+.tabela-pesquisa-moderna {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Cabeçalho da Tabela */
+.tabela-header-fixo th {
+    background-color: #f8fafc; /* Mesmo cinza do header do sales */
+    color: var(--text-medium);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 14px 24px;
+    text-align: left;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Linhas da Tabela */
+.linha-produto {
+    cursor: pointer;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background-color 0.1s;
+}
+.linha-produto td {
+    padding: 12px 24px;
+    vertical-align: middle;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+}
+
+/* Estado Selecionado (Importante para navegação teclado) */
+.linha-produto.selecionada {
+    background-color: var(--selection-bg); /* Vermelho muito suave */
+    border-left: 4px solid var(--primary-color); /* Indicador visual forte na esquerda */
+}
+.linha-produto.selecionada td {
+    padding-left: 20px; /* Compensa a borda esquerda para não pular texto */
+    font-weight: 500;
+    color: var(--primary-color); /* Texto fica vermelho */
+}
+
+/* Células Específicas */
+.cod-celula { 
+    font-family: monospace; 
+    color: var(--text-light); 
+    font-weight: 600; 
+}
+.nome-celula { 
+    font-weight: 500; 
+    color: var(--text-dark);
+}
+.preco-celula { 
+    text-align: right; 
+    font-weight: 700; 
+    color: var(--text-dark); 
+}
+
+/* Badge de Estoque (Estilo Pílula) */
+.badge-estoque {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+.badge-estoque.positivo { background-color: var(--success-bg); color: var(--success-text); }
+.badge-estoque.zerado { background-color: var(--danger-bg); color: var(--danger-text); }
+
+
+/* --- RODAPÉ (ATALHOS) --- */
+.modal-footer-atalhos {
+    padding: 12px 24px;
+    background-color: #f8fafc;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    color: var(--text-medium);
+    font-size: 12px;
+    font-weight: 500;
+}
+.atalho-item { display: flex; align-items: center; gap: 6px; }
+.atalho-item kbd {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: inherit;
+    font-weight: 700;
+    color: var(--text-dark);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.05);
+}
+
+
+/* --- TELA DE QUANTIDADE (Clean Card) --- */
+.area-quantidade-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(255, 255, 255, 0.85); /* Branco quase opaco */
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    animation: fadeIn 0.2s;
+}
+
+.card-quantidade-moderno {
+    background: var(--bg-white);
+    width: 400px;
+    border-radius: 16px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); /* Sombra flutuante */
+    padding: 32px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.qtd-header { margin-bottom: 24px; }
+.qtd-label-produto { 
+    display: block; 
+    color: var(--text-medium); 
+    font-size: 11px; 
+    font-weight: 700; 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+.qtd-nome-produto { 
+    margin: 0; 
+    font-size: 1.25rem; 
+    font-weight: 800; 
+    color: var(--text-dark); 
+    line-height: 1.4;
+}
+.qtd-preco-produto {
+    margin-top: 5px;
+    color: #10b981; /* Verde esmeralda */
+    font-weight: 600;
+}
+
+.input-qtd-container {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin: 20px 0;
+}
+
+.input-qtd-grande {
+    font-size: 2.5rem;
+    font-weight: 800;
+    width: 140px;
+    text-align: center;
+    border: none;
+    border-bottom: 3px solid var(--border-color);
+    color: var(--text-dark);
+    outline: none;
+    background: transparent;
+    transition: 0.2s;
+}
+.input-qtd-grande:focus {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.unidade-medida { font-size: 1rem; font-weight: 700; color: var(--text-light); }
+
+.qtd-total-preview {
+    background-color: #f8fafc;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 20px;
+}
+.qtd-total-preview span { font-size: 0.9rem; color: var(--text-medium); font-weight: 500; }
+.qtd-total-preview strong { font-size: 1.1rem; color: var(--text-dark); }

@@ -1,0 +1,199 @@
+/* src/components/Products/ProductRegister.css */
+
+.register-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.6); 
+    backdrop-filter: blur(2px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Modal Box com visual moderno */
+.register-modal-box {
+    background-color: #ffffff;
+    width: 90%;
+    max-width: 850px;
+    padding: 40px 50px;
+    /* Sombra suave e elegante */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    position: relative;
+    /* Bordas bem arredondadas */
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cabeçalho do Modal */
+.modal-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 28px;
+    color: #1a1a1a; /* Preto suave */
+    font-weight: 800;
+}
+
+.subtitle {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Grid Principal */
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Tamanhos das colunas */
+.col-small { width: 100px; flex-shrink: 0; }
+.col-fill { flex: 1; }
+.col-3 { flex: 1; }
+
+/* LABELS - Agora Pretos para legibilidade */
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333; /* Preto */
+    margin-bottom: 6px;
+    margin-left: 5px; /* Alinhado levemente com o input arredondado */
+}
+
+/* INPUTS & SELECTS - Estilo "Pílula" ou Caixa Arredondada */
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #f0f0f0; /* Borda sutil */
+    background: #f9f9f9; /* Fundo cinza bem claro */
+    font-size: 15px;
+    color: #333;
+    outline: none;
+    border-radius: 12px; /* Bem arredondado */
+    transition: all 0.3s ease;
+}
+
+/* Estado de Foco - A cor Terracota brilha aqui */
+.form-group input:focus,
+.form-group select:focus {
+    background: #fff;
+    border-color: #bd5b5b;
+    box-shadow: 0 0 0 4px rgba(189, 91, 91, 0.1); /* Aura suave */
+}
+
+/* Ajuste no Select para parecer igual aos inputs */
+.form-group select {
+    cursor: pointer;
+    appearance: none; /* Remove seta padrão feia */
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23bd5b5b%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px top 50%;
+    background-size: 12px auto;
+}
+
+/* Checkboxes */
+.checkbox-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 25px;
+    margin-top: 5px;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #555; /* Cinza médio */
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-item input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #bd5b5b; /* Cor do check */
+    margin: 0;
+}
+
+/* Botão Principal - Agora Preenchido e Bonito */
+.btn-submit-container {
+    margin-top: 15px;
+}
+
+.btn-save-custom {
+    width: 100%;
+    background-color: #bd5b5b; /* Terracota preenchido */
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 15px;
+    border: none;
+    border-radius: 50px; /* Estilo pílula total */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(189, 91, 91, 0.3);
+}
+
+.btn-save-custom:hover {
+    background-color: #a04040;
+    transform: translateY(-2px); /* Efeito de elevação leve */
+    box-shadow: 0 6px 20px rgba(189, 91, 91, 0.4);
+}
+
+.btn-save-custom:active {
+    transform: translateY(0);
+}
+
+/* Animação de entrada simples */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ... Mantenha o CSS anterior ... */
+
+/* Estilo específico para campos desabilitados (O Código Automático) */
+.form-group input:disabled,
+.form-group input[readonly] {
+    background-color: #e9ecef; /* Um cinza um pouco mais escuro */
+    color: #6c757d; /* Texto cinza escuro */
+    border-color: #dee2e6;
+    cursor: not-allowed; /* Mostra ícone de proibido ao passar o mouse */
+    font-weight: 700; /* Negrito para destacar o número */
+}
+
+/* Ajuste fino para não ter hover effect no disabled */
+.form-group input:disabled:focus {
+    box-shadow: none;
+    border-color: #dee2e6;
+}

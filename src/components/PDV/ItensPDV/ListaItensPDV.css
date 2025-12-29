@@ -1,0 +1,100 @@
+/* PDV/ListaItensPDV.css */
+
+.lista-itens-panel {
+    flex-grow: 1; 
+    overflow-y: auto; 
+    padding-right: 5px; 
+}
+
+.item-venda {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 15px 5px; 
+    border-bottom: 1px dashed #ccc; 
+    background-color: #fff;
+}
+
+/* --- 1. COLUNA DESCRIÇÃO (50%) --- */
+.item-venda .coluna-item-nome-codigo {
+    width: 50%; /* Mesma largura do cabeçalho .col-desc */
+    padding-left: 5px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden; /* Garante que não estoure */
+}
+
+.item-nome {
+    font-weight: 700;
+    font-size: 22px; 
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.item-barcode {
+    font-size: 15px;
+    color: #666;
+    margin-top: 4px;
+}
+
+/* --- COLUNA CENTRO-DIREITA: CÁLCULO (QNT X VALOR) --- */
+.container-calculo {
+    width: 35%; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px; 
+    color: #555;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.container-calculo .txt-qnt {
+    flex: 1;           /* Ocupa todo o espaço disponível à esquerda */
+    text-align: right; 
+}
+
+.container-calculo .txt-x {
+    width: 30px;       /* Tamanho fixo para o X ficar sempre no mesmo lugar */
+    text-align: center;
+    color: #999;
+    font-size: 16px;
+}
+
+.container-calculo .txt-valor {
+    flex: 1;           /* Ocupa todo o espaço disponível à direita */
+    text-align: left;  /* Empurra o valor para encostar no X */
+}
+
+/* --- 3. COLUNA TOTAL (25%) --- */
+.coluna-item-valor-total {
+    width: 25%; /* Mesma largura do cabeçalho .col-total */
+    text-align: right; 
+    font-weight: bold; 
+    font-size: 28px; 
+    color: #d1494b; 
+    padding-right: 5px;
+}
+
+/* Estilo base do item */
+.item-venda {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+    transition: all 0.2s ease;
+}
+
+/* Quando o item for clicado (Selecionado) */
+.item-venda.selecionado {
+    background-color: rgba(209, 73, 75, 0.15) !important; /* Cor de destaque (vermelho clarinho) */
+    border-left: 6px solid #d1494b; /* Barrinha lateral */
+    font-weight: bold;
+}
+
+.item-venda:hover {
+    background-color: #f9f9f9;
+}

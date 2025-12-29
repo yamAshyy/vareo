@@ -1,0 +1,154 @@
+/* PainelControle.css */
+
+/* Animações baseadas no seu modal de pesquisa */
+@keyframes adminFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes adminSlideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.admin-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: rgba(255, 255, 255, 0.6); /* Transparência branca */
+    backdrop-filter: blur(2px); /* Desfoque no fundo */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 60px;
+    z-index: 5000;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.admin-container {
+    background: var(--bg-white);
+    width: 900px;
+    max-width: 95%;
+    height: 80vh;
+    border-radius: 12px;
+    box-shadow: var(--shadow-modal);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    border: 1px solid var(--border-color);
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Header Estilo Clean */
+.admin-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-header h2 i { color: #d1494b; }
+
+.admin-close-btn {
+    background: transparent;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Seção de Input */
+.admin-input-section {
+    padding: 20px 24px;
+    background-color: #ffffff;
+}
+
+.admin-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.admin-input-wrapper:focus-within {
+    border-color: #d1494b;
+    box-shadow: 0 0 0 3px rgba(209, 73, 75, 0.1);
+}
+
+.admin-input-wrapper.is-locked {
+    background-color: #fff1f2;
+    border-color: #fca5a5;
+}
+
+.admin-input-wrapper i { color: #94a3b8; }
+.admin-input-wrapper.is-locked i { color: #d1494b; }
+
+.admin-input-wrapper input {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-size: 1rem;
+    font-weight: 500;
+    background: transparent;
+    color: #1e293b;
+}
+
+/* Área de Log (Terminal Branco) */
+.admin-log-area {
+    flex: 1;
+    margin: 0 24px 20px 24px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 15px;
+    overflow-y: auto;
+    font-family: 'monospace';
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.log-entry { font-size: 13px; line-height: 1.4; }
+.log-timestamp { color: #94a3b8; margin-right: 10px; font-size: 11px; }
+
+/* Cores dos Logs */
+.info { color: #475569; }
+.command { color: #2563eb; font-weight: bold; }
+.success { color: #16a34a; font-weight: bold; }
+.error { color: #dc2626; font-weight: bold; }
+.system { color: #64748b; font-style: italic; }
+.warning { color: #d97706; }
+
+/* Rodapé */
+.admin-footer {
+    padding: 12px 24px;
+    background-color: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-info { font-size: 12px; color: #64748b; font-weight: 500; }
+.footer-info kbd {
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 2px 5px;
+    border-radius: 4px;
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.footer-brand {
+    margin-left: auto;
+    font-size: 11px;
+    color: #94a3b8;
+}

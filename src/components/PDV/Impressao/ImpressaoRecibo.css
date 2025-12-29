@@ -1,0 +1,81 @@
+/* 1. OCULTAR NA TELA */
+.recibo-container {
+    display: none !important;
+}
+
+/* 2. CONFIGURAÇÃO DE IMPRESSÃO */
+@media print {
+    @page { 
+        /* Define largura de 76mm, altura auto e força vertical */
+        size: 76mm auto; 
+        margin: 0;
+    }
+
+    html, body {
+        margin: 0;
+        padding: 0;
+        width: 76mm;
+        background: #fff;
+        overflow: visible;
+    }
+
+    /* Esconde tudo que não for o recibo */
+    body * { visibility: hidden; height: 0; }
+
+    .recibo-container, .recibo-container * {
+        visibility: visible !important;
+        display: block !important;
+        height: auto !important;
+        color: #000 !important;
+    }
+
+    .recibo-container {
+        position: relative !important;
+        width: 76mm !important;
+        max-width: 76mm;
+        padding: 5px 2px !important;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 11px;
+        line-height: 1.1;
+        text-transform: uppercase;
+    }
+
+    .text-center { text-align: center; }
+    .bold { font-weight: bold; }
+    
+    .flex-row { 
+        display: flex !important; 
+        flex-direction: row !important;
+        width: 100%; 
+        justify-content: space-between; 
+        align-items: center;
+    }
+
+    /* Ajuste de colunas para 76mm */
+    .col-desc { width: 45%; text-align: left; }
+    .col-calc { width: 30%; text-align: center; }
+    .col-total { width: 25%; text-align: right; }
+
+    .separator { border-bottom: 1px dashed #000; margin: 3px 0; width: 100%; }
+    .separator-solid { border-bottom: 1px solid #000; margin: 4px 0; }
+
+    .item-block { margin-bottom: 3px; }
+    .item-name { font-size: 11px; font-weight: bold; }
+
+    .total-box {
+        font-size: 14px;
+        border-top: 1px solid #000;
+        border-bottom: 1px solid #000;
+        padding: 4px 0;
+        margin: 4px 0;
+    }
+
+    .qr-area { 
+        display: flex !important; 
+        justify-content: center; 
+        margin: 8px 0; 
+        width: 100%;
+    }
+
+    .info-footer { font-size: 9px; line-height: 1.2; }
+}

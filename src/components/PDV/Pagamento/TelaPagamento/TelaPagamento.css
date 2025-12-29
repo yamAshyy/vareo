@@ -1,0 +1,86 @@
+/* PDV/TelaPagamento.css */
+
+/* 1. O OVERLAY continua fixo e cobre a tela toda para o fundo escuro */
+.tela-pagamento-overlay {
+    position: fixed; /* Fixa na tela */
+    top: 0;
+    left: 0;
+    width: 100vw; /* Ocupa toda a largura da viewport */
+    height: 100vh; /* Ocupa toda a altura da viewport */
+    background-color: rgba(255, 255, 255, 0.6); 
+    backdrop-filter: blur(2px);
+    /* Removemos o 'display: flex' pois o conteúdo agora será posicionado de forma independente */
+    z-index: 2000; 
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* PDV/TelaPagamento.css */
+
+/* ... (as regras do overlay permanecem as mesmas) ... */
+
+/* 2. O CONTEÚDO agora também é fixo e é posicionado diretamente na parte superior */
+.tela-pagamento-conteudo {
+    position: fixed; 
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2001; 
+    
+    width: 80%; 
+    max-width: 700px; 
+    
+    background-color: white;
+    /* 🚀 AJUSTE 1: Reduza o padding superior para "colar" o título no topo */
+    padding: 10px 20px 30px 10px; /* Top: 15px, Lados: 20px, Bottom: 30px */
+    
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    text-align: center;
+        color: #d1494b; 
+
+    
+    border-radius: 0 0 15px 15px; 
+    animation: slideDown 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.tela-pagamento-conteudo h2 {
+        color: #333;
+
+    margin-bottom: -10%; /* Reduz de 25px para apenas 5px */
+    
+    font-size: 32px;
+    margin-top: 10px;
+}
+
+.opcoes-pagamento {
+    font-size: 24px;
+    line-height: 1.8; 
+    margin-bottom: 10px; 
+    
+    font-weight: bold;
+    text-align: center; 
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Animação para o painel descer */
+@keyframes slideDown {
+    from {
+        transform: translate(-50%, -100%); /* Começa acima da tela */
+        opacity: 0;
+    }
+    to {
+        transform: translate(-50%, 0); /* Para na posição original */
+        opacity: 1;
+    }
+}
+
+/* ... (o restante das regras permanecem as mesmas) ... */
+
+.instrucao-fechar {
+    font-size: 14px;
+    color: #999;
+    margin-top: 20px;
+}

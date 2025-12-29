@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+body, html {
+    width: 100vw; height: 100vh; overflow: hidden;
+    background-color: #f0f2f5;
+}
+
+.app-container { display: flex; flex-direction: column; height: 100vh; width: 100vw; }
+
+/* --- SIDEBAR (VISUAL CLÁSSICO / ANTERIOR) --- */
+.sidebar {
+    height: 100%;
+    background-color: #ffffff;
+    border-right: 1px solid #e2e8f0; /* Linha divisória sutil */
+    display: flex;
+    flex-direction: column;
+    padding: 20px 12px;
+    transition: width 0.3s ease; /* Animação mais rápida */
+    overflow: hidden;
+    z-index: 100;
+}
+
+/* Tamanhos */
+.sidebar.collapsed { width: 80px; min-width: 80px; }
+.sidebar.expanded { width: 260px; min-width: 260px; }
+
+/* Marca */
+.brand {
+    display: flex; align-items: center; gap: 15px;
+    height: 50px; margin-bottom: 30px;
+    padding-left: 8px; overflow: hidden; white-space: nowrap;
+}
+.brand-icon-box {
+    min-width: 36px; height: 36px;
+    background: #4f46e5; color: #fff;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+}
+.brand-text {
+    opacity: 0; font-weight: 800; font-size: 1.3rem; color: #1e293b;
+    transition: opacity 0.2s;
+}
+.sidebar.expanded .brand-text { opacity: 1; transition-delay: 0.1s; }
+
+
+/* Navegação */
+.nav-list { list-style: none; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+
+.nav-item {
+    padding: 12px 0;
+    border-radius: 8px; /* Borda levemente arredondada nos itens */
+    color: #64748b;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex; align-items: center;
+    transition: all 0.2s;
+    height: 48px; overflow: hidden; white-space: nowrap;
+}
+
+.icon-container {
+    min-width: 56px; display: flex; justify-content: center; align-items: center;
+    font-size: 1.1rem;
+}
+.nav-text { opacity: 0; transition: opacity 0.1s; }
+.sidebar.expanded .nav-text { opacity: 1; transition-delay: 0.1s; }
+
+/* Hover e Active */
+.nav-item:hover { background-color: #f1f5f9; color: #1e293b; }
+.nav-item.active { background-color: #eef2ff; color: #4f46e5; font-weight: 600; }
+.nav-item.active .icon-container { color: #4f46e5; }
+
+.logout-btn { margin-top: auto; color: #ef4444; }
+.logout-btn:hover { background-color: #fef2f2; color: #dc2626; }
+
+
+/* --- LAYOUT E CONTEÚDO --- */
+.dashboard-layout { display: flex; flex: 1; overflow: hidden; }
+
+.main-content {
+    flex: 1; background-color: #f0f2f5; /* Cinza de fundo */
+    display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+}
+
+.content-scroll {
+    flex: 1; overflow-y: auto; 
+    /* AQUI ESTÁ O SEGREDO: Padding de 30px para o conteúdo não colar na borda */
+    padding: 30px; 
+}
+
+/* --- CARD PANEL (O Cartão Branco Bonito) --- */
+/* Isso é usado pelo Home e agora será forçado nas outras telas */
+.card-panel {
+    background: #ffffff; 
+    border-radius: 16px; /* Borda redonda bonita */
+    padding: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); 
+    border: 1px solid #e2e8f0;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    height: 100%; /* Garante que ocupe a altura disponivel se necessário */
+}
+
+/* --- WINDOW BAR (Branca com linha) --- */
+.window-titlebar {
+    height: 50px; background-color: #ffffff; display: flex;
+    justify-content: space-between; align-items: center; color: #334155;
+    font-size: 45px; user-select: none; -webkit-app-region: drag;
+    border-bottom: 1px solid #e2e8f0; padding: 0 15px; z-index: 200;
+}
+.window-drag-region { display: flex; align-items: center; gap: 12px; flex: 1; }
+.app-icon-box { display:none; } /* Esconde o ícone extra na topbar pois já tem na sidebar */
+.window-title { font-weight: 900; font-size: 15px; color: #1e293b; }
+
+.window-center-action { -webkit-app-region: no-drag; position: absolute; left: 50%; transform: translateX(-50%); }
+.btn-topbar-pdv {
+    background-color: #4f46e5; color: #fff; border: none; padding: 800px 24px;
+    border-radius: 6px; font-weight: 700; font-size: 12px; display: flex; align-items: center; gap: 8px; cursor: pointer;
+    box-shadow: 0 2px 5px rgba(79, 70, 229, 0.25); transition: all 0.2s;
+}
+.btn-topbar-pdv:hover { background-color: #4338ca;}
+
+.window-right-section { display: flex; align-items: center; height: 100%; gap: 15px; }
+.window-user-info { color: #64748b; font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 6px; }
+.window-controls { display: flex; height: 100%; -webkit-app-region: no-drag; gap: 2px; }
+.win-btn {
+    background: transparent; border: none; color: #64748b; width: 42px; height: 32px;
+    border-radius: 6px; margin-top: 9px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 14px; transition: 0.2s;
+}
+.win-btn:hover { background-color: #f1f5f9; color: #1e293b; }
+.win-btn.close:hover { background-color: #fee2e2; color: #ef4444; }
+
+/* Helpers e Scroll */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+.home-layout-container { display: flex; flex-direction: column; gap: 24px; width: 100%; }
+.bottom-row { display: flex; gap: 24px; width: 100%; }
+.chart-full-width { width: 100%; min-height: 350px; height: auto !important; } /* Home grid specific override */
+.half-panel { flex: 1; min-width: 0; height: auto !important; }
+.list-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f3f4f6; }
+.list-row:last-child { border-bottom: none; }
+.badge-status { padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+.bg-red { background: #fee2e2; color: #ef4444; }
+.bg-yellow { background: #fef3c7; color: #d97706; }

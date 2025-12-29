@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary-color: #d1494b; 
+    --success-color: #10b981;
+    --text-dark: #1e293b;
+    --text-medium: #64748b;
+    --text-light: #94a3b8;
+    --bg-white: #ffffff;
+    --bg-page: #f8fafc;
+    --border-color: #e2e8f0;
+    --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* OVERLAY */
+.mov-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: rgba(255, 255, 255, 0.6); /* Transparência branca */
+    backdrop-filter: blur(2px); /* Desfoque no fundo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeIn 0.2s ease-out;
+    font-family: 'Inter', sans-serif;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* CONTAINER PRINCIPAL */
+.mov-container {
+    background: var(--bg-white);
+    width: 500px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-modal);
+    border: 1px solid var(--border-color);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* HEADER */
+.mov-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.mov-header h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.mov-subtitulo {
+    color: var(--text-medium);
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+/* --- TELA DE SELEÇÃO (Fase 1) --- */
+.mov-opcoes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.card-opcao {
+    background: var(--bg-page);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-opcao i {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.card-opcao h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.card-opcao span {
+    font-size: 0.8rem;
+    color: var(--text-medium);
+    font-weight: 500;
+}
+
+/* Estilo Sangria (Vermelho) */
+.card-opcao.sangria:hover, .card-opcao.sangria:focus {
+    border-color: var(--primary-color);
+    background-color: #fff1f2;
+    color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(209, 73, 75, 0.1);
+}
+.card-opcao.sangria i { color: var(--primary-color); }
+
+/* Estilo Suprimento (Verde) */
+.card-opcao.reforco:hover, .card-opcao.reforco:focus {
+    border-color: var(--success-color);
+    background-color: #ecfdf5;
+    color: var(--success-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.1);
+}
+.card-opcao.reforco i { color: var(--success-color); }
+
+
+/* --- TELA DE INPUT (Fase 2) --- */
+.form-movimentacao {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-label-moderno {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-medium);
+    margin-bottom: 8px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.mov-valor-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid var(--border-color);
+    transition: 0.2s;
+}
+
+.mov-valor-wrapper:focus-within {
+    border-color: var(--text-dark);
+}
+
+.mov-simbolo {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-medium);
+    margin-right: 5px;
+}
+
+.input-valor-mov {
+    width: 100%;
+    border: none;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    outline: none;
+    background: transparent;
+    padding: 10px 0;
+}
+
+.input-texto-mov {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 1rem;
+    color: var(--text-dark);
+    outline: none;
+    transition: 0.2s;
+    background: var(--bg-page);
+}
+.input-texto-mov:focus {
+    border-color: var(--text-dark);
+    background: var(--bg-white);
+}
+
+/* RODAPÉ */
+.mov-footer {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-voltar {
+    background: transparent;
+    border: none;
+    color: var(--text-medium);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex; align-items: center; gap: 5px;
+}
+.btn-voltar:hover { color: var(--text-dark); }
+
+.btn-confirmar {
+    background: var(--text-dark);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    transition: 0.2s;
+}
+.btn-confirmar:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* Cores dinâmicas do botão confirmar */
+.btn-confirmar.sangria { background-color: var(--primary-color); }
+.btn-confirmar.reforco { background-color: var(--success-color); }

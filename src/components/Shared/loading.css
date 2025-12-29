@@ -1,0 +1,23 @@
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999999;
+  opacity: 1;
+  transition: opacity 0.9s ease;
+}
+
+.loading-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-image {
+  width: 160px;
+  height: auto;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}

@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* Mantendo as mesmas variáveis para consistência visual */
+:root {
+    --primary-red: #d1494b;
+    --text-dark: #1e293b;
+    --text-medium: #64748b;
+    --text-light: #94a3b8;
+    --bg-white: #ffffff;
+    --border-color: #e2e8f0;
+    --bg-danger-light: #fef2f2;
+    --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* OVERLAY (Fundo igual ao da pesquisa: Branco transparente com Blur) */
+.modal-cancel-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeIn 0.2s ease-out;
+    font-family: 'Inter', sans-serif;
+}
+
+/* O CARD (Estilo similar ao card de Quantidade) */
+.modal-cancel-card {
+    background: var(--bg-white);
+    width: 420px;
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    box-shadow: var(--shadow-modal);
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ÍCONE DE DESTAQUE */
+.cancel-icon-wrapper {
+    width: 64px; height: 64px;
+    background-color: var(--bg-danger-light);
+    color: var(--primary-red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 0 8px #fff1f2; /* Anel externo suave */
+}
+
+/* TEXTOS */
+.cancel-header h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+.cancel-header p {
+    margin: 0 0 30px 0;
+    font-size: 0.95rem;
+    color: var(--text-medium);
+    line-height: 1.5;
+}
+
+.text-danger {
+    color: var(--primary-red);
+    font-weight: 600;
+}
+
+/* BOTÕES LADO A LADO */
+.cancel-actions {
+    display: flex;
+    width: 100%;
+    gap: 12px;
+}
+
+.btn-moderno {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    outline: none;
+}
+
+.btn-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Botão Secundário (Voltar) */
+.btn-secundario {
+    background-color: #ffffff;
+    border-color: var(--border-color);
+    color: var(--text-dark);
+}
+
+.btn-secundario:hover, .btn-secundario:focus {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+/* Botão Perigo (Cancelar) */
+.btn-perigo {
+    background-color: var(--primary-red);
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(209, 73, 75, 0.3);
+}
+
+.btn-perigo:hover, .btn-perigo:focus {
+    background-color: #b91c1c; /* Vermelho mais escuro no hover */
+    transform: translateY(-1px);
+}
+
+/* ESTILO DAS TECLAS DE ATALHO (KBD) */
+kbd {
+    background: rgba(255,255,255,0.2);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* KBD no botão branco precisa ser escuro */
+.btn-secundario kbd {
+    background: #f1f5f9;
+    color: var(--text-medium);
+    border: 1px solid #e2e8f0;
+}
+
+/* KBD no botão vermelho precisa ser claro */
+.btn-perigo kbd {
+    background: rgba(0,0,0,0.15);
+    color: white;
+    border: none;
+}
+
+/* ANIMAÇÕES */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }

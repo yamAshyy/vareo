@@ -1,0 +1,240 @@
+/* PDV/LoginPDV.css */
+
+/* Fundo transparente/fosco igual ao TelaPagamento */
+.login-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(255, 255, 255, 0.6); /* Transparência branca */
+    backdrop-filter: blur(2px); /* Desfoque no fundo */
+    z-index: 5000; /* Bem alto para ficar na frente de tudo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* A caixinha central */
+.login-box {
+    background: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    width: 400px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    border: 1px solid #e0e0e0;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.login-box h2 {
+    color: #333;
+    font-size: 24px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.campo-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.campo-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #555;
+    font-size: 14px;
+}
+
+.campo-group input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.campo-group input:focus {
+    border-color: #d1494b;
+}
+
+.btn-entrar {
+    width: 100%;
+    padding: 15px;
+    background-color: #d1494b;
+    color: white;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+.btn-entrar:hover {
+    background-color: #bd3b3d;
+}
+
+.input-error {
+    border-color: #d32f2f !important; /* Vermelho forte */
+    background-color: #fffafa; /* Fundo levemente avermelhado (opcional) */
+    animation: shake 0.3s; /* Efeitinho de tremer (opcional, fica legal) */
+}
+
+/* O texto que aparece embaixo do input */
+.texto-erro-input {
+    color: #d32f2f;
+    font-size: 12px;
+    text-align: left; /* Alinhado à esquerda */
+    margin-top: 5px;
+    font-weight: 600;
+    display: block;
+}
+
+/* Animaçãozinha de tremer quando erra a senha */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+/* ... Mantenha o código anterior do container, login-box, etc ... */
+
+/* --- INICIO DO CSS DO SELECT CUSTOMIZADO --- */
+
+.custom-select {
+    position: relative;
+    width: 100%;
+    font-size: 16px;
+    user-select: none; /* Impede seleção de texto */
+    cursor: pointer;
+}
+
+/* O botão principal (Gatilho) */
+.select-trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f2f3f5; /* Cinza bem claro estilo Discord */
+    padding: 12px 15px;
+    border-radius: 8px; /* Arredondado */
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    color: #2e3338;
+    font-weight: 500;
+}
+
+.select-trigger:hover {
+    background-color: #e3e5e8;
+}
+
+/* Quando o menu está aberto */
+.custom-select.aberto .select-trigger {
+    border-color: #de4e51;
+    background-color: #fff;
+    border-bottom-left-radius: 0; /* Opcional: grudar na lista */
+    border-bottom-right-radius: 0;
+}
+
+/* A setinha */
+.arrow {
+    font-size: 12px;
+    color: #747f8d;
+    transition: transform 0.3s;
+}
+
+.custom-select.aberto .arrow {
+    transform: rotate(180deg);
+}
+
+/* A lista flutuante (Dropdown) */
+.select-options {
+    position: absolute;
+    top: 100%; /* Logo abaixo do trigger */
+    left: 0;
+    right: 0;
+    background-color: #fff;
+    border: 1px solid #e3e5e8;
+    border-top: none;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1); /* Sombra suave */
+    z-index: 10;
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+/* Barra de rolagem bonita */
+.select-options::-webkit-scrollbar {
+    width: 6px;
+}
+.select-options::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+.select-options::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+}
+
+/* Item individual da lista */
+.select-option {
+    padding: 10px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    color: #2e3338;
+    font-weight: 500;
+}
+
+/* Efeito Hover estilo Discord (cinza/azulado) */
+.select-option:hover {
+    background-color: #4752c4; /* Cor blurple do Discord ou Verde do seu tema */
+    color: white;
+}
+/* Se preferir verde no hover para combinar com o botão: */
+.select-option:hover {
+    background-color: #e27476; 
+    color: white;
+}
+
+/* Item selecionado */
+.select-option.selected {
+    background-color: #e3e5e8;
+    font-weight: bold;
+}
+
+.select-option.disabled {
+    color: #999;
+    cursor: not-allowed;
+    text-align: center;
+}
+
+/* Bolinha decorativa ao lado do nome (opcional) */
+.status-dot {
+    height: 8px;
+    width: 8px;
+    background-color: #747f8d;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.select-option:hover .status-dot {
+    background-color: #fff; /* Muda cor da bolinha no hover */
+}
+
+/* --- FIM DO CSS --- */

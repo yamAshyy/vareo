@@ -1,0 +1,18 @@
+/* Animação de entrada suave */
+@keyframes fadeInDashboard {
+  from {
+    opacity: 0;
+    transform: scale(0.98); /* Começa levemente menor */
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.dashboard-fade-entry {
+  width: 100%;
+  height: 100%;
+  /* A mágica acontece aqui: 0.6s de duração para suavizar a chegada */
+  animation: fadeInDashboard 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

@@ -1,0 +1,135 @@
+/* PDV/Exclusao/ModalConfirmarExclusao.css */
+
+.modal-exclusao-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(255, 255, 255, 0.6); /* Transparência branca */
+    backdrop-filter: blur(2px); /* Desfoque no fundo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeInExclusao 0.2s ease-out;
+}
+
+.modal-exclusao-card {
+    background: #ffffff;
+    width: 450px;
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    border: 1px solid #e2e8f0;
+    animation: scaleInExclusao 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Ícone de Alerta */
+.exclusao-icon {
+    width: 70px;
+    height: 70px;
+    background-color: #fef2f2;
+    color: #d1494b;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    margin: 0 auto 20px;
+}
+
+.modal-exclusao-card h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+
+/* Detalhes do Produto */
+.detalhes-item-exclusao {
+    background-color: #f8fafc;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 1px dashed #cbd5e1;
+}
+
+.detalhes-item-exclusao .nome {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.detalhes-item-exclusao .qtd-valor {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.detalhes-item-exclusao .total {
+    font-size: 1.2rem;
+    color: #1e293b;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 10px;
+}
+
+.detalhes-item-exclusao .total strong {
+    color: #d1494b;
+    font-size: 1.4rem;
+}
+
+/* Botões de Ação */
+.exclusao-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-cancelar {
+    flex: 1;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #64748b;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-cancelar:hover {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.btn-confirmar-exclusao {
+    flex: 1;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    background: #d1494b;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 4px 6px -1px rgba(209, 73, 75, 0.3);
+}
+
+.btn-confirmar-exclusao:hover {
+    background: #b91c1c;
+    transform: translateY(-1px);
+}
+
+/* Animações */
+@keyframes fadeInExclusao {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleInExclusao {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
